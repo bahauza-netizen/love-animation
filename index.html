@@ -500,7 +500,7 @@ musicButton.addEventListener('click', async () => {
   if (ourSong.paused) {
     try {
       if (!musicStarted) {
-        ourSong.currentTime = 83;
+        ourSong.currentTime = 0;
         musicStarted = true;
       }
       await ourSong.play();

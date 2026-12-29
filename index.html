@@ -465,5 +465,58 @@ Promise.race([
   nextCap(); setInterval(() => { if (capAuto) nextCap(); }, 2600);
 });
 </script>
+  
+<style>
+#musicButton {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 9999;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.5);
+  background: linear-gradient(135deg,#a83262,#e878a0);
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 0 20px rgba(232,120,160,.4);
+  cursor: pointer;
+}
+</style>
+
+<audio id="ourSong" preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" aria-label="Play or pause music">♫</button>
+
+<script>
+const ourSong = document.getElementById('ourSong');
+const musicButton = document.getElementById('musicButton');
+let musicStarted = false;
+
+musicButton.addEventListener('click', async () => {
+  if (ourSong.paused) {
+    try {
+      if (!musicStarted) {
+        ourSong.currentTime = 83;
+        musicStarted = true;
+      }
+      await ourSong.play();
+      musicButton.textContent = 'Ⅱ';
+    } catch (error) {
+      musicButton.textContent = '♫';
+    }
+  } else {
+    ourSong.pause();
+    musicButton.textContent = '♫';
+  }
+});
+
+ourSong.addEventListener('ended', () => {
+  musicButton.textContent = '♫';
+  musicStarted = false;
+});
+</script>
 </body>
 </html>
